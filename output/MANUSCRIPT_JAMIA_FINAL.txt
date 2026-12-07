@@ -1,0 +1,137 @@
+TITLE
+Who May Discard Clinical Information? Documented Retention Limits, Foreclosed Questions, and the Authority to Decide
+
+RUNNING HEAD
+Who May Discard Clinical Information?
+
+AUTHOR
+Tatsuki Onishi, MD, PhD
+Shiga University, Data Science and AI Innovation Research Promotion Center
+Main text word count (excluding title page, abstract, references, figures and tables): 1951
+[corresponding-author postal address, email, telephone: to be inserted]  [ORCID: to be inserted]
+
+ABSTRACT
+Objective: To ask by what authority clinical systems irreversibly reduce captured, decodable information, using documented cases rather than hypotheticals. Approach: Analysis of manufacturer instructions, a regulatory summary, standards, and peer-reviewed reports on patient-monitor waveforms and unprocessed mammograms, with computed tomography (CT) raw data as a case in which deletion is recommended. Findings: One central station's instructions specify purging stored data seven days after discharge, and reports describe records that keep periodic values rather than waveforms; the authors of a national mammography audit state that unprocessed images are rarely stored long-term, leaving vendor-processed images. Where the source is not kept elsewhere in decodable form, each pattern forecloses specific later questions. I propose a foreclosure assessment and three tests: Necessity, Proportionality, and Authority with Accountability. Conclusion: The tests can support deletion; what they resist is irreversible reduction that no accountable owner has documented.
+
+KEYWORDS
+data retention; physiological monitoring; mammography; electronic health records; data governance
+
+1. THE PROBLEM
+
+Some clinical systems keep captured information only briefly or only in reduced form, and the public documents reviewed here do not say who decided. A bedside monitor digitizes a patient's electrocardiogram continuously. The instructions for one central station state that it stores seven days of data and purges it seven days after discharge;[1] other central stations bound full-disclosure storage at 120 or 144 hours.[2, 3] Peer-reviewed reports describe electronic and anesthesia records that keep periodic values, not waveforms.[4-6] A digital mammography unit produces an unprocessed image from which a vendor-specific processed image is computed; the authors of a national audit state that the unprocessed data are rarely stored long-term.[7, 8] Where the source is not kept elsewhere with its metadata in decodable form, questions that depend on waveform shape or on the unprocessed image cannot later be answered: re-reading a disputed arrhythmia, validating a new algorithm, or testing whether an artificial intelligence (AI) tool depends on image processing. This Perspective asks who has the authority to foreclose such questions. I propose a documented foreclosure assessment and three tests (Necessity, Proportionality, and Authority with Accountability) that can justify deletion as readily as resist it.
+
+2. WHAT COUNTS AS LOSS
+
+Information can become unavailable in at least eight ways, only some of which are discarding. Let X be a declared digital reference object at a stated capture point (the waveform as stored by the central station, the unprocessed image as exported by the mammography unit) and R the representation that persists (charted values, the processed image). X may be (A) never captured, (B) captured but not persisted, (C) persisted and then deleted, or (D) persisted only as R. It may instead be (E) persisted but inaccessible, (F) persisted but undecodable, (G) displayed simply while retained, or (H) dispersed across custodians. The classes can co-occur: a waveform may be held briefly (C) while the record keeps values (D). Only B–D are irreversible losses that a retention decision can prevent; A lies upstream of any retention policy, and E and H are problems of access and interoperability. F is not deletion, although it can become permanent. Figure 1 shows the contrast that matters: the same X either leaves only R after a retention window closes, or is retained behind a concise display.
+
+[Figure 1 about here]
+
+Oncology staging illustrates G, not loss. A stage compresses tumor measurements into a category designed for grouping comparable cases.[9] Pathology reports, specimens, imaging, and operative notes are generally retained, so the stage is a view over data that persist; a routine estimated glomerular filtration rate report similarly delivers a continuous value beside the category that guides decisions.[10] I make no claim that such source records are discarded.
+
+3. TWO DOCUMENTED CASES
+
+Monitor waveforms. The Philips Patient Information Center iX instructions for use (Release C.03) state that "the system stores seven days of data and purges the stored data seven days after discharge," and that on readmission "the discharge data is overwritten by new monitoring data."[1] The station's trend views spanning four hours or more display 5-minute medians.[1] A 510(k) summary for the GE CARESCAPE Central Station describes full disclosure of "up to 144 hours" of parameters and waveforms and notes that, before that release, full-disclosure data were unavailable after discharge;[3] a Nihon Kohden datasheet states 120 hours for up to six waveforms.[2] These are specifications and upper limits for named versions, not records of how often any hospital deletes data. Reported practice downstream makes them consequential. A review found that waveform signals were "not acquired or stored" by two enterprise critical care systems;[4] the authors of a surgical vital-signs database report that waveforms "are not stored on most systems due to cost or technical limitations";[5] and a narrative review of timing errors in clinical databases notes that waveforms are "typically not stored permanently" in the record.[6] These are descriptions, not measured frequencies. Where a hospital using such a configuration has no separate archive of the waveform and its sampling metadata, the waveform is available for days and the record keeps periodic values.
+
+Unprocessed mammograms. DICOM defines "For Processing" and "For Presentation" mammography images as distinct objects and anticipates workstations that hold only the latter.[7] I do not equate the For Processing object with every signal the detector produced. Processing may involve noise reduction, edge enhancement, frequency processing, and content-based adjustment, varies by vendor and software version, and, in the audit authors' judgment, likely loses or obscures some information.[8] Their audit of 498 United Kingdom systems found multiple processing versions per model, and they state that unprocessed data "are rarely stored long-term."[8] Where the processed image is the only object kept, a later evaluator cannot rely on recovering the unprocessed image, because the processing is proprietary and version-dependent; testing whether an AI tool depends on that processing then requires data that were not retained. The loss documented here is non-retention of the source, not a proof that the processing is mathematically irreversible.
+
+Retention is technically possible in at least some settings. One pediatric intensive care unit stored a year of full-resolution waveforms from 42 beds losslessly in under 300 GB,[11] and DICOM already defines the unprocessed object.[7] Feasibility there does not show that every institution can bear the cost, integration, maintenance, security, and legal obligations; it shows that keeping X is, at least in part, a decision.
+
+4. WHY THE SUMMARY CANNOT ANSWER
+
+Let R = g(X), built for today's query, and let Q be the class of legitimate later queries. A query q is exactly answerable from R if and only if some h_q satisfies q(X) = h_q(R) for every admissible X, equivalently, when q is constant on every set of objects that g maps to the same R. A 5-minute median shows the failure. Heart-rate samples of 60, 60, 70, 90, and 90 beats per minute and five samples of 70 share the median 70, yet only the first exceeds 85; any query that separates them is foreclosed once only medians remain, and beat morphology is not represented at all. A retained source or auxiliary payload A restores answerability when some decoder satisfies D(R, A) = X, for example when A is the retained waveform or a lossless residual; this is why G is not loss. For mammograms I claim less: the source is reported not to be kept, and no public decoder from the processed image back to it is available. For approximate predictions the criterion is a task-dependent error tolerance, with calibration and external validity assessed separately, and Q cannot be exhaustively enumerated.
+
+The intuition is classical: a garbling of an experiment cannot be more informative for every decision problem,[12] and dichotomizing a continuous predictor discards information a specified task needs.[13] Archival science has long asked which records warrant preservation.[14] What is distinctive in the clinical setting is who is foreclosed. The patient, a later clinician reviewing an adverse event, and an independent evaluator of an algorithm did not take part in choosing the retention window, and the custodian bears the cost of keeping X while others bear the cost of losing it. Standards do not settle this: FHIR SampledData,[15] IEEE 11073 and Integrating the Healthcare Enterprise profiles,[16, 17] and a ballot-stage Point-of-Care Device guide[18] govern how device data move, not whether X is kept.
+
+5. A FORECLOSURE ASSESSMENT AND THREE TESTS
+
+Table 1 sets out the procedure. Before any irreversible reduction, Step 0 documents X and its capture point, what persists and what is lost, a non-exhaustive set of foreclosed question classes, who bears the loss, and whether reversible alternatives exist. Each test returns PASS, CONDITIONAL, or FAIL when evidence is available; where it is not, the procedure records UNVERIFIED and escalates to an accountable owner. UNVERIFIED is not FAIL.
+
+TABLE 1. Foreclosure assessment and three-part justification test for irreversible reduction of a captured, decodable clinical information object X. UNVERIFIED means that the evidence needed for a judgment is not available to the assessor; it is a procedural flag, not a FAIL.
+
+Stage	Core question	Operational checks	Outcomes	Decision owner
+Step 0. Foreclosure assessment	What is lost, to whom, and can it be undone?	X and capture point declared; persisted R vs lost components listed; non-exhaustive foreclosed question classes named; loss-bearers identified; reversible alternatives checked	Documents the loss; gates A–C; unknown uses acknowledged, not predicted	Custodian + clinical owner
+A. Necessity	Must X be reduced at all?	Present purpose stated; alternatives evaluated (retained source + summary display, bounded retention, decodable export, access controls); true bottleneck named	PASS / CONDITIONAL / FAIL; UNVERIFIED → escalate	Custodian + clinical owner
+B. Proportionality	Do the gains of reduction outweigh the foreclosed options?	Storage, security, privacy, maintenance, safety, and environmental burdens enumerated; foreseeable uses listed; unknown-use option value acknowledged as unpriced	PASS / CONDITIONAL (eg, bounded retention) / FAIL; UNVERIFIED → escalate	Governance / privacy body
+C. Authority & accountability	May this actor foreclose others’ future queries, and can it be contested?	Authorization basis stated (not inherited from a product default); data-subject interests considered; jurisdiction checked; rationale documented; review and expiry set	PASS (verified) / FAIL (unauthorized); UNVERIFIED → STOP and escalate	Accountable policy owner
+
+Necessity (Table 1, row A) asks whether reduction is needed at all: the custodian names the true bottleneck and shows that alternatives (retained source with summary display, bounded retention, decodable export, access controls) were evaluated. For waveforms, a bounded window is itself such an alternative, so the result depends on whether export or archiving was considered. For unprocessed mammograms, a standard-defined object exists, and whether retaining it was evaluated cannot be determined from public documents.
+
+Proportionality (row B) weighs storage, security, privacy, maintenance, environmental, and safety burdens against reasonably foreseeable uses, and acknowledges, without pricing it, the option value of uses no one can yet name.[19] Burdens are case-specific: the archive above was small,[11] whereas a high-dimensional source may be large.
+
+Authority and accountability (row C) asks whether the actor may foreclose others' future queries and whether the decision can be contested. A retention window inherited from a product default, with no named policy owner, yields STOP and escalation rather than PASS; once a responsible owner documents the decision with review and expiry, the same window may pass.
+
+The tests can also support deletion. A position paper from the CT subspecialty section of the Italian Society of Medical and Interventional Radiology recommends that raw data "may be deleted after a defined retention period once the final report has been validated, in accordance with institutional and legal requirements," on environmental and storage grounds.[20] Reconstructed images may serve routine rereading, but deleting raw data forecloses later reconstruction with other kernels, slice thicknesses, or algorithms, for clinical as well as research questions. The recommendation is guidance, not an institutional decision: Necessity and Proportionality become CONDITIONAL on local storage burden and on which series are kept, and Authority remains UNVERIFIED until an institution names the owner it defers to; Table 2 applies the tests to all three cases. A documented local policy of that kind could pass all three tests. Statutory destruction of archived images after defined periods is likewise a decision with identifiable authority.[21]
+
+TABLE 2. The assessment applied to two documented retention patterns and one recommended deletion, read from public documents only. Judgments illustrate the procedure; they are not evaluations of any institution or vendor, and UNVERIFIED records that public documents are silent, not that a decision is absent.
+
+	Monitor waveforms	Unprocessed mammograms	CT raw data
+X → R	Central-station full-disclosure waveform → periodic record values (eg, 5-minute medians)	“For Processing” image → vendor-processed “For Presentation” image	Projection (raw) data → retained reconstructed series + validated report
+Documented basis	Specification: purge 7 days after discharge (one IFU); 120–144 h limits (two products). Expert descriptions (not audits): records keep periodic values, not waveforms	Expert description (not an audit): “rarely stored long-term” (authors of a UK audit of 498 systems); processing vendor- and version-dependent	Recommendation: deletion after a defined period, per institutional and legal requirements (one society section)
+Kind of reduction	Many-to-one (median); bounded retention	Source not retained; invertibility of processing not established	Source deleted; selected series kept
+Foreclosed questions	Independent re-reading of events; validation of morphology-based algorithms	Processing-independent AI evaluation; reprocessing with other software	Re-reconstruction (other kernels, slice thickness, algorithms) for clinical or research questions
+Alternative	Lossless archive (1 y, 42 beds, <300 GB, one unit)	Archive the DICOM For Processing object	Longer or selective raw-data retention
+A. Necessity	CONDITIONAL (was export or archiving evaluated?)	UNVERIFIED (no public record of evaluating the standard object) → escalate	CONDITIONAL (local storage burden)
+B. Proportionality	CONDITIONAL	CONDITIONAL	CONDITIONAL (which series are kept)
+C. Authority	UNVERIFIED → STOP and escalate if the window is an inherited default	UNVERIFIED → STOP and escalate if retention follows a default	UNVERIFIED → STOP and escalate until the institution names the owner
+
+In practice, procurement can ask which components retain X and for how long, and each retention window can carry a named owner and a review date.
+
+6. LIMITS AND COUNTERARGUMENTS
+
+The evidence documents specifications and reported practice, not prevalence. The manufacturer statements describe named versions, and the practice statements ("most," "typically," "rarely") are expert descriptions rather than audits of deletion; the 498 systems are audited mammography units, not a denominator of deleted images. No claim is made about any vendor's products in general or about particular institutions, some of which may run separate archives; where an archive keeps X with the needed fidelity, metadata, and decodability, a record holding only numbers is not evidence of loss. Non-transfer to the record, inaccessibility, non-retention, deletion, and undecodability remain distinct.
+
+Data minimization and storage limitation are legal duties,[22] and consent, re-identification, third-party capture, cybersecurity, cost, and environmental burden argue against blanket retention; any of them can justify deletion through the tests. Privacy can justify access controls or time-limited retention without proving that irrecoverable deletion is necessary. Preservation is not open sharing of the kind PhysioNet provides;[23] retention is not indefinite; and retained data do not guarantee better decisions. The procedure itself has not been evaluated empirically.
+
+This argument is distinct from information blocking, which concerns access to data that exist,[24] and from interoperability, which concerns data dispersed across custodians. I assert no universal patient ownership and no new legal right. The claim is narrower: where legitimate interests in X exist, they should not be extinguished by an undocumented setting.
+
+7. CONCLUSION
+
+A station that purges after a week and a workflow that keeps only the processed image may each be defensible. The public documents reviewed here do not record who decided that later questions about the waveform or the unprocessed image did not need answering; that silence is not evidence that no internal decision exists. Custodians with legitimate authority may discard clinical information, provided they document the foreclosure assessment, necessity, proportionality, and accountability. The tests ask for that record in writing.
+
+ACKNOWLEDGMENTS
+Devin (Cognition AI), a cloud-based AI software agent, was used through its web application from 18 to 28 October 2026 and from 24 November to 7 December 2026. The underlying models selected in Devin during this work were Cognition SWE-2, Cognition SWE-1.7, and an OpenAI GPT-5.6 model; Devin does not report which model produced each output, and no product version number was available to the author. Devin was used to retrieve and organize public sources, draft and edit the manuscript text, write the code that builds the manuscript, tables, and figure, and run automated checks of reference metadata against Crossref, checksums of saved sources, citation order, and word counts. The author conceived the central argument, established the conceptual framework, directed the AI-assisted work, and reviewed, evaluated, and verified the outputs. The author approved the final manuscript and takes full responsibility for its accuracy, integrity, and content.
+
+COMPETING INTERESTS
+[Author to confirm: The author declares no competing interests.]
+
+FUNDING
+[Author to confirm: This work received no specific funding.]
+
+ETHICS
+This Perspective analyzes published and publicly available documents. It involved no human participants, no patient data, and no new data collection, so ethics review was not required.
+
+DATA AVAILABILITY
+No new patient data were generated or analyzed. The public sources cited are listed with retrieval URLs, dates, file sizes, and SHA-256 checksums in an acquisition ledger, which, with the code that builds the manuscript, tables, and figure, is available at https://github.com/bougtoir/clinical-information-foreclosure. Manufacturer documents are not redistributed; the ledger gives their official URLs.
+
+REFERENCES
+
+1. Philips Medical Systems. Patient Information Center iX Instructions for Use, Release C.03 (part no. 4535 649 56621). p. 3-14 and p. 9-15. https://www.documents.philips.com/assets/Instruction%20for%20Use/20221104/70fa61613e864e2bb0ffaf43011055b6.pdf . Accessed November 25, 2026.
+2. Nihon Kohden Europe. Central Nursing Stations datasheet. https://eu.nihonkohden.com/media/uOTOBvUP/DatasheetCentralNursingStations_English.pdf . Accessed November 25, 2026.
+3. US Food and Drug Administration. 510(k) Summary K133882: CARESCAPE Central Station (GE Medical Systems Information Technologies), revised April 28, 2014. https://www.accessdata.fda.gov/cdrh_docs/pdf13/K133882.pdf . Accessed November 25, 2026.
+4. De Georgia MA, Kaffashi F, Jacono FJ, Loparo KA. Information technology in critical care: review of monitoring and data acquisition systems for patient care and research. ScientificWorldJournal. 2015;2015:727694. doi:10.1155/2015/727694.
+5. Lee HC, Park Y, Yoon SB, Yang SM, Park D, Jung CW. VitalDB, a high-fidelity multi-parameter vital signs database in surgical patients. Sci Data. 2022;9(1):279. doi:10.1038/s41597-022-01411-5.
+6. Goodwin AJ, Eytan D, Dixon W, Goodfellow SD, Doherty Z, Greer RW, et al. Timing errors and temporal uncertainty in clinical databases—a narrative review. Front Digit Health. 2022;4:932599. doi:10.3389/fdgth.2022.932599.
+7. National Electrical Manufacturers Association. DICOM PS3.17: Explanatory Information, Annex E.5 Mammography CAD SR and For Processing / For Presentation Images. https://dicom.nema.org/dicom/2013/output/chtml/part17/sect_E.5.html . Accessed November 25, 2026.
+8. Mackenzie A, Loveland J, Farshadi L, Roozemond C, van Engen RE. A national audit of mammography systems settings that may affect the output of artificial intelligence software. Diagnostics (Basel). 2026;16(12):1842. doi:10.3390/diagnostics16121842.
+9. Brierley JD, Gospodarowicz MK, Wittekind C, eds. TNM Classification of Malignant Tumours. 8th ed. Oxford: Wiley-Blackwell; 2017.
+10. Stevens PE, Ahmed SB, Carrero JJ, Foster B, Francis A, Hall RK, et al. KDIGO 2024 Clinical Practice Guideline for the Evaluation and Management of Chronic Kidney Disease. Kidney Int. 2024;105(4):S117-S314. doi:10.1016/j.kint.2023.10.018.
+11. Goodwin AJ, Eytan D, Greer RW, Mazwi M, Thommandram A, Goodfellow SD, et al. A practical approach to storage and retrieval of high-frequency physiological signals. Physiol Meas. 2020;41(3):035008. doi:10.1088/1361-6579/ab7cb5.
+12. Blackwell D. Equivalent comparisons of experiments. Ann Math Stat. 1953;24(2):265-272. doi:10.1214/aoms/1177729032.
+13. Royston P, Altman DG, Sauerbrei W. Dichotomizing continuous predictors in multiple regression: a bad idea. Stat Med. 2006;25(1):127-141. doi:10.1002/sim.2331.
+14. Duranti L. The InterPARES Project: the long-term preservation of authentic electronic records. InterPARES Project, University of British Columbia. https://interpares.org . Accessed October 18, 2026.
+15. HL7 International. FHIR Specification, Observation resource and SampledData datatype. https://hl7.org/fhir/datatypes.html#SampledData . Accessed October 18, 2026.
+16. ISO/IEEE 11073 family of standards for medical device communication. IEEE Standards Association. https://standards.ieee.org . Accessed October 18, 2026.
+17. Integrating the Healthcare Enterprise. Patient Care Device Technical Framework. https://www.ihe.net . Accessed October 18, 2026.
+18. HL7 International. Point-of-care Device FHIR Implementation Guide, version 1.0.0-ballot3 (ballot, August 2026). https://hl7.org/fhir/uv/pocd/ . Accessed October 18, 2026.
+19. Howard RA. Information value theory. IEEE Trans Syst Sci Cybern. 1966;2(1):22-26. doi:10.1109/TSSC.1966.300074.
+20. Cellina M, Cacioppa LM, Bagnacci G, Zamboni G, Del Canto M, Foti G, et al. Greening computed tomography: a position paper on environmentally responsible imaging practice from the computed tomography subspecialty section of the Italian society of radiology. Radiol Med. 2026;131(11):1990-2003. doi:10.1007/s11547-026-02294-x.
+21. Behnam F, Khajouei R, Ahmadian L. The retention duration of digital images in picture archiving and communication systems. Heliyon. 2024;10(6):e27847. doi:10.1016/j.heliyon.2024.e27847.
+22. Regulation (EU) 2016/679 of the European Parliament and of the Council (General Data Protection Regulation), Art. 5. Official Journal of the European Union. 2016;L119:1-88. https://eur-lex.europa.eu/eli/reg/2016/679/oj . Accessed October 18, 2026.
+23. Goldberger AL, Amaral LAN, Glass L, Hausdorff JM, Ivanov PCh, Mark RG, Mietus JE, Moody GB, Peng C-K, Stanley HE. PhysioBank, PhysioToolkit, and PhysioNet: components of a new research resource for complex physiologic signals. Circulation. 2000;101(23):e215-e220. doi:10.1161/01.CIR.101.23.e215.
+24. Adler-Milstein J, Pfeifer E. Information blocking: is it occurring and what policy strategies can address it? Milbank Q. 2017;95(1):117-135. doi:10.1111/1468-0009.12247.
+
+FIGURE LEGEND
+
+Figure 1. One captured digital object X, two pathways. Upper pathway (loss, taxonomy classes B–D): X is held for a bounded window (eg, a central station that purges after discharge) or not retained (eg, an unprocessed mammogram that is not archived), and only the representation R persists (periodic values, a processed image); a later authorized user cannot recover X from R (for medians this follows from the many-to-one mapping; for processed images, from non-retention of the source). Lower pathway (no loss, class G): X is retained in a decodable archive beside the same concise display, and an access gate governs use. Oncology staging with retained structured measurements is shown as an instance of the lower pathway, not of loss. Access control is a gate on use, not a form of loss.
+
+Alt text for Figure 1: Diagram on a white background. On the left, a box labeled "Captured digital object X (monitor waveform; unprocessed mammogram)" sends two arrows. Upper pathway, titled "loss (classes B–D)": a shaded box "Bounded window or not retained (eg, purge after discharge)" leads to a box "Only R persists: periodic values; processed image"; a dashed curve from this box back toward X is crossed out and labeled "X cannot be recovered from R". Lower pathway, titled "no loss (class G)": a box "X retained in a decodable archive" stacked above a shaded box "Concise display R (eg, TNM stage with retained measurements)"; an arrow passes a black bar labeled "access gate" to a box "Authorized future user can decode X".
